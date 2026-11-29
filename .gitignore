@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pyo
+score—class/
+error.log
+.DS_Store
