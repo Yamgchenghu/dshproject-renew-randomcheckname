@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>随机点名系统</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 开发者模式的隐藏入口：左上角连点 7 次 -->
+<div id="devZone" title=""></div>
+<!-- 语言切换：右上角 -->
+<button id="langZone" title="切换语言">CN</button>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🎲</span>
+      <div>
+        <h1>随机点名系统</h1>
+        <p id="verLine">v2.2.0</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="classMeta" class="meta">—</span>
+      <button id="btnSettings" class="btn btn-warn">设 置</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- 左：班级列表 -->
+    <aside class="panel classes">
+      <div class="panel-head">
+        <h2>班级</h2>
+        <button id="btnReload" class="btn btn-mini" title="重新扫描名单">⟳</button>
+      </div>
+      <ul id="classList" class="class-list"></ul>
+      <div class="panel-foot">
+        <button id="btnImport" class="btn btn-mini wide">导入名单 .txt</button>
+      </div>
+    </aside>
+
+    <!-- 右：抽取区 -->
+    <section class="panel stage">
+      <!-- 抽取区：三行名字的传送带，坐标照抄原版 pygame。
+           原版窗口 y=43..295（高 252），三行名字画在 random_y-20 / -165 / -310，
+           字号 66、行距 145，滚动时整体上移一格。 -->
+      <div id="rollBox" class="roll-box" role="button" tabindex="0">
+        <div class="roll-window">
+          <div id="rlSec" class="roll-line"></div>
+          <div id="rlMid" class="roll-line">点 击 此 处 开 始</div>
+          <div id="rlCur" class="roll-line"></div>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <div class="mode-row">
+          <button id="btnIntersect" class="btn btn-mode">交集模式</button>
+          <button id="btnDiff" class="btn btn-mode">差集模式</button>
+          <button id="btnCompare" class="compare-chip" title="切换对照班级">对照：—</button>
+        </div>
+        <div class="toggle-row">
+          <button id="tAvoid" class="chip">避重</button>
+          <button id="tGuard" class="chip">规避</button>
+          <button id="tSpec" class="chip">指定</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="hintbar">
+    <span><kbd>空格</kbd> 抽取</span>
+    <span><kbd>i</kbd> 交集</span>
+    <span><kbd>d</kbd> 差集</span>
+    <span><kbd>c</kbd> 换对照班</span>
+    <span><kbd>Esc</kbd> 返回</span>
+  </footer>
+
+  <!-- 底部工具栏：模拟「闵智作业」的底栏，随机点名从这里调出 -->
+  <nav class="dock">
+    <button class="dock-btn" disabled>📄 PPT</button>
+    <button class="dock-btn" disabled>📝 作业</button>
+    <button class="dock-btn" disabled>🏆 奖励</button>
+    <span class="dock-sep"></span>
+    <button id="btnMini" class="dock-btn dock-live">🎲 随机点名</button>
+  </nav>
+
+</div>
+
+<!-- 设置页 -->
+<div id="settingsPage" class="overlay" hidden>
+  <div class="overlay-card">
+    <div class="overlay-head">
+      <h2>设 置</h2>
+      <button id="btnSettingsClose" class="btn btn-mini">关闭</button>
+    </div>
+    <div class="overlay-body">
+      <div id="settingRows" class="setting-rows"></div>
+      <h3 class="sub-title">班级 / 人数</h3>
+      <table id="rosterTable" class="roster-table"></table>
+      <p id="setOpLine" class="setop-line"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 开发者页 -->
+<div id="devPage" class="overlay" hidden>
+  <div class="overlay-card">
+    <div class="overlay-head">
+      <h2>开发者模式</h2>
+      <button id="btnDevClose" class="btn btn-mini">返回</button>
+    </div>
+    <div class="overlay-body">
+      <p class="dev-tip">输入 <code>help</code> 查看命令，<kbd>Esc</kbd> 返回主页</p>
+      <pre id="devLog" class="dev-log"></pre>
+      <input id="devInput" class="dev-input" autocomplete="off" spellcheck="false" placeholder="输入命令…">
+    </div>
+  </div>
+</div>
+
+<!-- 小窗：浮在页面之上，对应原版缩成 220x80 的那个窗口 -->
+<div id="miniWin" class="mini-win" hidden>
+  <div class="mini-head">
+    <span class="mini-title">随机点名</span>
+    <button id="miniClose" class="mini-x" title="关闭">✕</button>
+  </div>
+  <div class="mini-stage">
+    <div id="miniPrev" class="mini-ghost">—</div>
+    <div id="miniName" class="mini-name">—</div>
+  </div>
+  <button id="miniBtn" class="mini-go">抽 一 下</button>
+</div>
+
+<div id="toasts" class="toasts"></div>
+
+<input type="file" id="fileRoster" accept=".txt,text/plain" hidden>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
