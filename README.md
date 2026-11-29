@@ -3,6 +3,18 @@
 把当年用 pygame 手搓的「随机点名系统」重新做成一个纯静态网页：
 打开 `src/index.html` 就能用，不需要装 Python，也不需要联网。
 
+## 想要什么，去哪
+
+| 想做什么 | 去哪 |
+| --- | --- |
+| **直接用**（不装任何东西） | [网页版](https://yamgchenghu.github.io/dshproject-renew-randomcheckname/) |
+| **要原版 exe** | [Releases · 原版 v2.1.2.8.pre2](../../releases/tag/ori-v2.1.2.8.pre2) |
+| **看原版源码** | [`ori-version` 分支](../../tree/ori-version) |
+| **改这个网页版** | 就是这个 `main` 分支，源码在 `src/` |
+
+网页版已经发布到 GitHub Pages，打开就能用；exe 和源码是当年那个 pygame 版本，
+原样保留，没有重新编译。
+
 ## 这是什么
 
 学校的「闵智作业」平台放大屏放 PPT 时，底栏能调出一个随机点名小窗。
